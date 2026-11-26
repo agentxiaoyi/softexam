@@ -1,6 +1,6 @@
 """
 AgentXiaoyi · 魔搭创空间最小验证版
-兼容 Gradio 4.44+ / 5.x / 6.x（用 Blocks + Chatbot 构建，不依赖 ChatInterface）
+兼容 Gradio 5.x 与 6.x（6.x 的 Chatbot 已移除 type 参数，这里做版本分支）
 """
 import os
 import gradio as gr
@@ -19,6 +19,11 @@ SYSTEM_PROMPT = """你是「Agent小翊」，一个正在搭建中的 AI 助教�
 3. 如果用户问知识库相关问题，说明当前是最小验证版本，知识库即将上线。"""
 
 client = OpenAI(base_url=BASE_URL, api_key=API_KEY) if API_KEY else None
+
+try:
+    GD_MAJOR = int(gr.__version__.split(".")[0])
+except Exception:
+    GD_MAJOR = 5
 
 
 def reply(history):
@@ -63,7 +68,11 @@ with gr.Blocks(title="AgentXiaoyi · 最小验证版") as demo:
         "# AgentXiaoyi · 最小验证版\n"
         "魔搭创空间部署链路的第一个可运行版本。验证通过后，接入 Retrieve Core 与知识库。"
     )
-    chatbot = gr.Chatbot(type="messages", height=480, label="对话")
+    # Gradio 6 已移除 Chatbot 的 type 参数；5.x 需显式声明 messages 格式
+    if GD_MAJOR >= 6:
+        chatbot = gr.Chatbot(height=480, label="对话")
+    else:
+        chatbot = gr.Chatbot(type="messages", height=480, label="对话")
     msg = gr.Textbox(placeholder="输入你的问题，回车发送…", label="", show_label=False)
     with gr.Row():
         clear = gr.Button("清空对话")
