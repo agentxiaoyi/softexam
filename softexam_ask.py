@@ -70,10 +70,11 @@ TERMS_SORTED = sorted(set(TERMS), key=len, reverse=True)
 
 # ---------- LLM ----------
 # 密钥只从环境变量读，不写进仓库；魔搭在「环境变量-密文变量」里配 DEEPSEEK_API_KEY
-API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
+API_KEY = os.getenv("DEEPSEEK_API_KEY", "").strip()
 BASE_URL = os.getenv("LLM_BASE_URL", "https://api.deepseek.com/v1")
 LLM_MODEL = os.getenv("LLM_MODEL", "deepseek-chat")
-client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
+# 新版 openai SDK 在 api_key 为空时构造即抛 Missing credentials；无密钥时置 None，调用点判空降级
+client = OpenAI(api_key=API_KEY, base_url=BASE_URL) if API_KEY else None
 
 REWRITE_PROMPT = """你是软考助教的对话理解器。用户在连续提问，需要把当前这句追问改写成
 一个可以独立检索的问题（补全指代的对象）。
@@ -162,6 +163,8 @@ def contextualize(question, history):
     """把追问改写成独立问题；失败则退回原问题"""
     if not needs_rewrite(question, history):
         return question
+    if client is None:
+        return question
     dialog = recent_dialog(history)
     if not dialog:
         return question
@@ -233,6 +236,8 @@ def extract_entities(text):
 
 # ---------- 检索 ----------
 def plan_queries(question):
+    if client is None:
+        return []
     try:
         resp = client.chat.completions.create(
             model=LLM_MODEL,
@@ -375,6 +380,10 @@ def ask(question, history=None):
     context, used = build_context(hits)
     if not context:
         return "题库中未检索到相关内容。", [], queries, all_kw, []
+
+    if client is None:
+        ans = ("⚠️ 未配置 DeepSeek API Key，未做 AI 归纳与解答，以下为检索到的题库原文：\n\n" + context)
+        return ans, used, queries, all_kw, []
 
     resp = client.chat.completions.create(
         model=LLM_MODEL,
