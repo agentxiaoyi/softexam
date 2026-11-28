@@ -1,0 +1,11 @@
+# 本地从 GitHub clone 后安装用（含 torch）。
+# 部署到已预装 torch 的镜像（如魔搭）时，改用 requirements.txt。
+torch>=2.0.0
+gradio==6.32.0
+sentence-transformers>=3.0.0
+faiss-cpu>=1.7.0
+jieba>=0.42.1
+numpy>=1.24.0
+openai>=1.0.0
+requests>=2.28.0
+modelscope>=1.18.0

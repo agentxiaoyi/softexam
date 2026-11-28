@@ -12,6 +12,7 @@ Gradio 6 的两个坑（已踩过）
 """
 import functools
 import json
+import os
 import time
 from pathlib import Path
 
@@ -296,7 +297,10 @@ with gr.Blocks(title="软考真题助教") as demo:
 
 
 if __name__ == "__main__":
-    # 魔搭容器固定对外暴露 7860，必须绑 0.0.0.0；容器内没有浏览器，去掉 inbrowser
+    # 本地默认只绑回环地址；部署到容器/公网时设环境变量
+    # GRADIO_SERVER_NAME=0.0.0.0 对外暴露，GRADIO_SERVER_PORT 改端口。
+    server_name = os.environ.get("GRADIO_SERVER_NAME", "127.0.0.1")
+    server_port = int(os.environ.get("GRADIO_SERVER_PORT", "7860"))
     demo.queue(default_concurrency_limit=4, max_size=24).launch(
-        server_name="0.0.0.0", server_port=7860, css=CSS
+        server_name=server_name, server_port=server_port, css=CSS
     )

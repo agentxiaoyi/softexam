@@ -38,11 +38,15 @@ MS_MODEL_ID = os.getenv("MS_MODEL_ID", "Xorbits/bge-small-zh-v1.5")
 
 
 def _resolve_model_path():
-    """本地权重目录存在就用本地；否则从 ModelScope 拉到持久化缓存目录。"""
+    """本地权重目录存在就用本地；否则从 ModelScope 拉到跨平台可写的缓存目录。"""
     local = os.path.join(ROOT, "bge-small-zh-v1.5")
     if os.path.isdir(local) and os.path.exists(os.path.join(local, "config.json")):
         return local
-    cache = os.environ.get("MODEL_CACHE_DIR", "/mnt/workspace/models")
+    # 环境变量优先；缺省落到当前用户目录下的缓存（Windows/macOS/Linux 均可写），
+    # 不再写死魔搭容器的 /mnt/workspace/models。
+    cache = os.environ.get("MODEL_CACHE_DIR") or os.path.join(
+        os.path.expanduser("~"), ".cache", "softexam", "models"
+    )
     os.makedirs(cache, exist_ok=True)
     from modelscope import snapshot_download
     return snapshot_download(MS_MODEL_ID, cache_dir=cache)

@@ -1,1 +1,35 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ---- 本地模型权重（不入库；首次运行自动从 ModelScope 下载到缓存目录）----
+bge-small-zh-v1.5/
+models/
+
+# ---- 备份与日志 ----
+*.bak
+*.log
+_audit.log
+
+# ---- 原始 PDF / 抽取文本（大文件，含版权，不入库）----
+raw/
+
+# ---- 临时 / 测试 / 审计产物 ----
+_fn_test.py
+softexam_audit.json
+_app_out.log
+_app_err.log
+
+# ---- 凭据（切勿提交）----
+.env
+.env.*
+*.secret
+
+# ---- 杂项 ----
+cloudflared.exe
 ms_deploy.json
+.DS_Store

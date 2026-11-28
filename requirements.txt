@@ -1,5 +1,6 @@
-# 运行时依赖。
-# 注意：torch 由魔搭基础镜像预装，这里不要写 torch，否则 pip 会覆盖镜像定制环境导致起不来。
+# 部署/镜像运行时依赖（魔搭基础镜像已预装 torch，这里不写 torch，
+# 否则 pip 会覆盖镜像定制环境导致起不来）。
+# 本地从 GitHub clone 自行安装请用 requirements-local.txt（含 torch）。
 gradio==6.32.0
 sentence-transformers>=3.0.0
 faiss-cpu>=1.7.0
