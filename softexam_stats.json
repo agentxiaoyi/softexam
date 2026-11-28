@@ -1,14 +1,12 @@
 {
- "exam": "2018年上半年软考",
- "questions": 224,
- "chunks": 444,
- "topics": 75,
- "avg_chunk_chars": 159,
- "chunk_median": 123,
- "chunk_p90": 306,
- "chunk_max": 470,
- "embed_dim": 512,
- "build_seconds": 13.3,
- "dropped": 3,
- "suspect": 7
+  "exam": "2018年上半年软考",
+  "questions": 224,
+  "chunks": 443,
+  "topics": 75,
+  "avg_chunk_chars": 150,
+  "chunk_median": 122,
+  "chunk_p90": 278,
+  "chunk_max": 470,
+  "embed_dim": 512,
+  "build_seconds": 14.5
 }
